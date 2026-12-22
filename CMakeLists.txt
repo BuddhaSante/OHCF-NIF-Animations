@@ -1,0 +1,22 @@
+cmake_minimum_required(VERSION 3.21)
+project(OHCFNIFAnimations VERSION 1.0.0 LANGUAGES CXX)
+
+option(OHCF_TRACE_DISPATCH "Write dispatch traces for the controlled playtest" OFF)
+set(COMMONLIB_SSE_DIR "" CACHE PATH "Pinned ItzIvy CommonLibSSE-NG checkout")
+set(ENABLE_SKYRIM_SE ON CACHE BOOL "" FORCE)
+set(ENABLE_SKYRIM_AE ON CACHE BOOL "" FORCE)
+set(ENABLE_SKYRIM_VR OFF CACHE BOOL "" FORCE)
+set(BUILD_TESTS OFF CACHE BOOL "" FORCE)
+set(SKSE_SUPPORT_PATCH_SAFETY OFF CACHE BOOL "" FORCE)
+set(COMMONLIB_ENABLE_IPO OFF CACHE BOOL "" FORCE)
+
+add_subdirectory("${COMMONLIB_SSE_DIR}" commonlib)
+include("${COMMONLIB_SSE_DIR}/cmake/CommonLibSSE.cmake")
+add_commonlibsse_plugin(OHCFNIFAnimations AUTHOR "OHCF animation contributors"
+    COMPATIBLE_RUNTIMES 1.6.1170 1.7.104 SOURCES Plugin.cpp Observer.cpp SelectedBolt.cpp)
+target_compile_features(OHCFNIFAnimations PRIVATE cxx_std_23)
+target_compile_options(OHCFNIFAnimations PRIVATE /W4)
+target_precompile_headers(OHCFNIFAnimations PRIVATE PCH.h)
+if(OHCF_TRACE_DISPATCH)
+    target_compile_definitions(OHCFNIFAnimations PRIVATE OHCF_TRACE_DISPATCH)
+endif()

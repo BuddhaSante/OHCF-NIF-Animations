@@ -1,0 +1,6 @@
+{
+  "name": "ohcf-nif-animations",
+  "version-string": "1.0.0",
+  "builtin-baseline": "ee12231b20c95013c6638d845d04c91559a1d1ff",
+  "dependencies": ["directxtk", "fmt", "rapidcsv", "spdlog"]
+}
